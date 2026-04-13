@@ -2,9 +2,9 @@ package parser;
 
 import java.util.*;
 
-import bloop.tokenizer.*;
-import bloop.ast.*;
-import bloop.instruction.*;
+import tokenizer.*;
+import ast.*;
+import instruction.*;
 
 public class Parser {
 

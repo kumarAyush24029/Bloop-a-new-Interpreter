@@ -2,10 +2,10 @@ package main;
 
 import java.util.*;
 
-import bloop.tokenizer.*;
-import bloop.parser.*;
-import bloop.instruction.*;
-import bloop.runtime.Environment;
+import tokenizer.*;
+import parser.*;
+import instruction.*;
+import runtime.Environment;
 
 public class Interpreter {
 
