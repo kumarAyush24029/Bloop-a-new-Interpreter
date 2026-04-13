@@ -1,8 +1,8 @@
-package bloop.instruction;
+package instruction;
 
 import java.util.*;
-import bloop.ast.Expression;
-import bloop.runtime.Environment;
+import ast.Expression;
+import runtime.Environment;
 
 public class RepeatInstruction implements Instruction {
 

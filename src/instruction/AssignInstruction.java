@@ -1,7 +1,7 @@
-package bloop.instruction;
+package instruction;
 
-import bloop.ast.Expression;
-import bloop.runtime.Environment;
+import ast.Expression;
+import runtime.Environment;
 
 public class AssignInstruction implements Instruction {
 
