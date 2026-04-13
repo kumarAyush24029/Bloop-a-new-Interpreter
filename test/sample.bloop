@@ -1,0 +1,7 @@
+put 2 into x
+put 3 into y
+print x + y * 5
+if x < y then print "yes"
+repeat 3 times print x + y
+
+
