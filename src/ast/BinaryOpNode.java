@@ -1,6 +1,6 @@
-package bloop.ast;
+package ast;
 
-import bloop.runtime.Environment;
+import runtime.Environment;
 
 public class BinaryOpNode implements Expression {
     private Expression left;

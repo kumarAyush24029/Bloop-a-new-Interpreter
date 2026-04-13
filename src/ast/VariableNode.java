@@ -1,7 +1,7 @@
-package bloop.ast;
+package ast;
 
 
-import bloop.runtime.Environment;
+import runtime.Environment;
 
 public class VariableNode implements Expression {
     private String name;

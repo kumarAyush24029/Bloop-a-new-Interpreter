@@ -1,6 +1,6 @@
-package bloop.ast;
+package ast;
 
-import bloop.runtime.Environment;
+import runtime.Environment;
 
 public class StringNode implements Expression {
     private String value;

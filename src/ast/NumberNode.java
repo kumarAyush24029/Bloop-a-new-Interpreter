@@ -1,6 +1,6 @@
-package bloop.ast;
+package ast;
 
-import bloop.runtime.Environment;
+import runtime.Environment;
 
 public class NumberNode implements Expression {
     private double value;
