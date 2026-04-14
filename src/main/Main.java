@@ -10,7 +10,7 @@ public class Main {
         try {
             // 🔹 Read from test/test.bloop
             String program = new String(
-                Files.readAllBytes(Paths.get("../test/sample.bloop"))
+                Files.readAllBytes(Paths.get("test/sample.bloop"))
             );
 
             Interpreter interpreter = new Interpreter();
