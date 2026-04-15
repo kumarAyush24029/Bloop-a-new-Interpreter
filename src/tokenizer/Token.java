@@ -1,31 +1,38 @@
 package tokenizer;
 
+// Token represents the smallest unit produced by the tokenizer.
+// It stores type (what kind of token), value (actual text), and line (for error reporting).
+
 public class Token {
-   private TokenType type;
-   private String value;
-   private int line;
 
-   public Token(TokenType var1, String var2, int var3) {
-      this.type = var1;
-      this.value = var2;
-      this.line = var3;
+   private TokenType type; // category of token (keyword, operator, identifier, etc.)
+   private String value; // actual text value of the token
+   private int line; // line number in source code (useful for debugging/errors)
+
+   // Initializes a token with its type, value, and line number
+   public Token(TokenType type, String value, int line) {
+      this.type = type;
+      this.value = value;
+      this.line = line;
    }
 
+   // Returns a readable representation of token (useful for debugging)
    public String toString() {
-      String var10000 = String.valueOf(this.type);
-      return var10000 + " : " + this.value + " : " + this.line;
+      return type + " : " + value + " : " + line;
    }
 
+   // Returns token type
    public TokenType getType() {
       return this.type;
    }
 
+   // Returns literal value of token (used during parsing)
    public String getValue() {
       return this.value;
    }
 
+   // Returns line number (helps in error reporting)
    public int getLine() {
       return this.line;
    }
 }
-

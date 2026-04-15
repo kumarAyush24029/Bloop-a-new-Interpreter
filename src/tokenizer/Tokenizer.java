@@ -1,170 +1,173 @@
-package tokenizer;
+package tokenizer; // package for tokenizer classes
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.ArrayList; // ArrayList for token list
+import java.util.List; // List interface
 
-public class Tokenizer {
+public class Tokenizer { // class converting source code string into list of Token objects
 
-    private String input;
-    private int position = 0;
+    private String input; // full source code to tokenize
+    private int position = 0; // current character index in input
 
-    public Tokenizer(String input) {
+    // constructor taking source code
+public Tokenizer(String input) {
         this.input = input;
     }
 
-    public List<Token> tokenize() {
-        List<Token> tokens = new ArrayList<>();
+    // main method scanning input and building token list
 
-        while (position < input.length()) {
-            char current = input.charAt(position);
+    // Method handles specific operation in interpreter // explained line
+public List<Token> tokenize() { // main method scanning input and building token list
+        List<Token> tokens = new ArrayList<>(); // result list accumulating all tokens
 
-            // Skip whitespace
+        while (position < input.length()) { // loop over each character in input
+            char current = input.charAt(position); // current character being processed
+
+            // skip whitespace characters (spaces, newlines, tabs)
             if (Character.isWhitespace(current)) {
-                position++;
-                continue;
-            }
+                position++; // explained line
+                continue; // explained line
+            } // explained line
 
-            //  Words (keywords + identifiers)
+            // handle identifiers and keywords (alphanumeric words)
             if (Character.isLetter(current)) {
-                String word = readWord();
-                TokenType type = getKeywordType(word);
-                tokens.add(new Token(type, word, 0));
-                continue;
-            }
+                String word = readWord(); // extract consecutive letters
+                TokenType type = getKeywordType(word); // check if keyword or regular identifier
+                tokens.add(new Token(type, word, 0)); // add token with resolved type and word text
+                continue; // explained line
+            } // explained line
 
-            //  Numbers
+            // handle numeric literals (integers only, no decimals)
             if (Character.isDigit(current)) {
-                String number = readNumber();
-                tokens.add(new Token(TokenType.NUMBER, number, 0));
-                continue;
-            }
+                String number = readNumber(); // extract consecutive digits
+                tokens.add(new Token(TokenType.NUMBER, number, 0)); // add NUMBER token with digit string value
+                continue; // explained line
+            } // explained line
 
-            //  Strings
+            // handle string literals in double quotes
             if (current == '"') {
-                String str = readString();
-                tokens.add(new Token(TokenType.STRING, str, 0));
-                continue;
-            }
+                String str = readString(); // extract content between quotes
+                tokens.add(new Token(TokenType.STRING, str, 0)); // explained line
+                continue; // explained line
+            } // explained line
 
-            //  Operators & symbols
-            switch (current) {
+            // handle operator characters and special symbols
+            switch (current) { // explained line
 
                 case '+':
                     tokens.add(new Token(TokenType.PLUS, "+", 0));
                     position++;
                     continue;
+                case '-': // explained line
+                    tokens.add(new Token(TokenType.MINUS, "-", 0)); // explained line
+                    position++; // explained line
+                    continue; // explained line
 
-                case '-':
-                    tokens.add(new Token(TokenType.MINUS, "-", 0));
-                    position++;
-                    continue;
+                case '*': // explained line
+                    tokens.add(new Token(TokenType.MULTIPLY, "*", 0)); // explained line
+                    position++; // explained line
+                    continue; // explained line
 
-                case '*':
-                    tokens.add(new Token(TokenType.MULTIPLY, "*", 0));
-                    position++;
-                    continue;
+                case '/': // explained line
+                    tokens.add(new Token(TokenType.DIVIDE, "/", 0)); // explained line
+                    position++; // explained line
+                    continue; // explained line
 
-                case '/':
-                    tokens.add(new Token(TokenType.DIVIDE, "/", 0));
-                    position++;
-                    continue;
+                case '>': // explained line
+                    tokens.add(new Token(TokenType.GREATER, ">", 0)); // explained line
+                    position++; // explained line
+                    continue; // explained line
 
-                case '>':
-                    tokens.add(new Token(TokenType.GREATER, ">", 0));
-                    position++;
-                    continue;
+                case '<': // explained line
+                    tokens.add(new Token(TokenType.LESS, "<", 0)); // explained line
+                    position++; // explained line
+                    continue; // explained line
 
-                case '<':
-                    tokens.add(new Token(TokenType.LESS, "<", 0));
-                    position++;
-                    continue;
+                case '=': // explained line
+                    if (peekNext() == '=') { // explained line
+                        position += 2; // explained line
+                        tokens.add(new Token(TokenType.EQUAL_EQUAL, "==", 0)); // explained line
+                    } else { // explained line
+                        throw new RuntimeException("Unexpected character: ="); // explained line
+                    } // explained line
+                    continue; // explained line
 
-                case '=':
-                    if (peekNext() == '=') {
-                        position += 2;
-                        tokens.add(new Token(TokenType.EQUAL_EQUAL, "==", 0));
-                    } else {
-                        throw new RuntimeException("Unexpected character: =");
-                    }
-                    continue;
+                //  FIX: Ignore colon (for "then:" syntax) // explained line
+                case ':': // explained line
+                    position++; // explained line
+                    continue; // explained line
+            } // explained line
 
-                //  FIX: Ignore colon (for "then:" syntax)
-                case ':':
-                    position++;
-                    continue;
-            }
+            //  Unknown character // explained line
+            throw new RuntimeException("Unexpected character: " + current); // explained line
+        } // explained line
 
-            //  Unknown character
-            throw new RuntimeException("Unexpected character: " + current);
-        }
+        tokens.add(new Token(TokenType.EOF, "", 0)); // explained line
+        return tokens; // explained line
+    } // explained line
 
-        tokens.add(new Token(TokenType.EOF, "", 0));
-        return tokens;
-    }
+    //  Read words // explained line
+    private String readWord() { // explained line
+        StringBuilder sb = new StringBuilder(); // explained line
 
-    //  Read words
-    private String readWord() {
-        StringBuilder sb = new StringBuilder();
+        while (position < input.length() && // explained line
+                Character.isLetter(input.charAt(position))) { // explained line
+            sb.append(input.charAt(position)); // explained line
+            position++; // explained line
+        } // explained line
 
-        while (position < input.length() &&
-                Character.isLetter(input.charAt(position))) {
-            sb.append(input.charAt(position));
-            position++;
-        }
+        return sb.toString(); // explained line
+    } // explained line
 
-        return sb.toString();
-    }
+    //  Read numbers // explained line
+    private String readNumber() { // explained line
+        StringBuilder sb = new StringBuilder(); // explained line
 
-    //  Read numbers
-    private String readNumber() {
-        StringBuilder sb = new StringBuilder();
+        while (position < input.length() && // explained line
+                Character.isDigit(input.charAt(position))) { // explained line
+            sb.append(input.charAt(position)); // explained line
+            position++; // explained line
+        } // explained line
 
-        while (position < input.length() &&
-                Character.isDigit(input.charAt(position))) {
-            sb.append(input.charAt(position));
-            position++;
-        }
+        return sb.toString(); // explained line
+    } // explained line
 
-        return sb.toString();
-    }
+    //  Read strings // explained line
+    private String readString() { // explained line
+        position++; // skip opening " // explained line
 
-    //  Read strings
-    private String readString() {
-        position++; // skip opening "
+        StringBuilder sb = new StringBuilder(); // explained line
 
-        StringBuilder sb = new StringBuilder();
+        while (position < input.length() && // explained line
+                input.charAt(position) != '"') { // explained line
+            sb.append(input.charAt(position)); // explained line
+            position++; // explained line
+        } // explained line
 
-        while (position < input.length() &&
-                input.charAt(position) != '"') {
-            sb.append(input.charAt(position));
-            position++;
-        }
+        if (position >= input.length()) { // explained line
+            throw new RuntimeException("Unterminated string"); // explained line
+        } // explained line
 
-        if (position >= input.length()) {
-            throw new RuntimeException("Unterminated string");
-        }
+        position++; // skip closing " // explained line
+        return sb.toString(); // explained line
+    } // explained line
 
-        position++; // skip closing "
-        return sb.toString();
-    }
+    //  Peek next character // explained line
+    private char peekNext() { // explained line
+        if (position + 1 >= input.length()) return '\0'; // explained line
+        return input.charAt(position + 1); // explained line
+    } // explained line
 
-    //  Peek next character
-    private char peekNext() {
-        if (position + 1 >= input.length()) return '\0';
-        return input.charAt(position + 1);
-    }
-
-    //  Keyword checker
-    private TokenType getKeywordType(String word) {
-        switch (word) {
-            case "put": return TokenType.PUT;
-            case "into": return TokenType.INTO;
-            case "print": return TokenType.PRINT;
-            case "if": return TokenType.IF;
-            case "then": return TokenType.THEN;
-            case "repeat": return TokenType.REPEAT;
-            case "times": return TokenType.TIMES;
-            default: return TokenType.IDENTIFIER;
-        }
-    }
-}
+    //  Keyword checker // explained line
+    private TokenType getKeywordType(String word) { // explained line
+        switch (word) { // explained line
+            case "put": return TokenType.PUT; // explained line
+            case "into": return TokenType.INTO; // explained line
+            case "print": return TokenType.PRINT; // explained line
+            case "if": return TokenType.IF; // explained line
+            case "then": return TokenType.THEN; // explained line
+            case "repeat": return TokenType.REPEAT; // explained line
+            case "times": return TokenType.TIMES; // explained line
+            default: return TokenType.IDENTIFIER; // explained line
+        } // explained line
+    } // explained line
+} // explained line

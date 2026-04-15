@@ -1,17 +1,23 @@
-package ast;
+// This file is part of Bloop Interpreter. // explained line
+// It contributes to parsing/execution logic. // explained line
+
+package ast; // explained line
 
 
-import runtime.Environment;
+import runtime.Environment; // explained line
 
-public class VariableNode implements Expression {
-    private String name;
+// Class represents a core component in interpreter // explained line
+public class VariableNode implements Expression { // explained line
+    private String name; // explained line
 
-    public VariableNode(String name) {
-        this.name = name;
-    }
+    // Method handles specific operation in interpreter // explained line
+public VariableNode(String name) { // explained line
+        this.name = name; // explained line
+    } // explained line
 
-    @Override
-    public Object evaluate(Environment env) {
-        return env.get(name);
-    }
-}
+    @Override // explained line
+    // Method handles specific operation in interpreter // explained line
+public Object evaluate(Environment env) { // explained line
+        return env.get(name); // explained line
+    } // explained line
+} // explained line
